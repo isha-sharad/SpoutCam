@@ -39,7 +39,20 @@ if not "%~1"=="" ( shift & goto :parse_args )
 
 set "REGSVR_64=%SystemRoot%\System32\regsvr32.exe"
 set "REGSVR_32=%SystemRoot%\SysWOW64\regsvr32.exe"
-set "AX_DIR=%~dp0binaries\MULTIPLE_SPOUTCAM"
+
+REM Auto-detect AX_DIR: dev layout (binaries\MULTIPLE_SPOUTCAM\) or
+REM release-zip layout (binaries\). Use SpoutCam1_64.ax as the probe.
+set "AX_DIR="
+if exist "%~dp0binaries\MULTIPLE_SPOUTCAM\SpoutCam1_64.ax" set "AX_DIR=%~dp0binaries\MULTIPLE_SPOUTCAM"
+if "%AX_DIR%"=="" if exist "%~dp0binaries\SpoutCam1_64.ax" set "AX_DIR=%~dp0binaries"
+if "%AX_DIR%"=="" (
+    echo ERROR: cannot locate SpoutCam .ax binaries.
+    echo Looked in:
+    echo   %~dp0binaries\MULTIPLE_SPOUTCAM\
+    echo   %~dp0binaries\
+    pause
+    exit /b 1
+)
 
 echo Register All SpoutCam Instances
 echo ===============================

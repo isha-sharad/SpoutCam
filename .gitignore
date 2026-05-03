@@ -48,3 +48,6 @@ lib/
 
 # Multiple SpoutCam builds (optional - uncomment to ignore built .ax files)
 # binaries/MULTIPLE_SPOUTCAM/
+
+# Release packager output
+release/

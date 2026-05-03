@@ -627,7 +627,7 @@ CVCamStream::CVCamStream(HRESULT *phr, CVCam *pParent, LPCWSTR pPinName) :
 	//			60	5
 	//
 	// Fps from SpoutCamSettings (default 3 = 30)
-	if (!ReadDwordFromRegistry(HKEY_CURRENT_USER, "Software\\Leading Edge\\SpoutCam", "fps", &dwFps)) {
+	if (!ReadDwordFromRegistry(HKEY_CURRENT_USER, SPOUTCAM_REGISTRY_PATH, "fps", &dwFps)) {
 		dwFps = 3;
 	}
 
@@ -645,7 +645,7 @@ CVCamStream::CVCamStream(HRESULT *phr, CVCam *pParent, LPCWSTR pPinName) :
 	//			1920 x 1080		10
 	//
 	// Resolution from SpoutCamSettings (default 0 = active sender)
-	if (!ReadDwordFromRegistry(HKEY_CURRENT_USER, "Software\\Leading Edge\\SpoutCam", "resolution", &dwResolution))
+	if (!ReadDwordFromRegistry(HKEY_CURRENT_USER, SPOUTCAM_REGISTRY_PATH, "resolution", &dwResolution))
 	{
 		dwResolution = 0;
 	}
@@ -660,18 +660,18 @@ CVCamStream::CVCamStream(HRESULT *phr, CVCam *pParent, LPCWSTR pPinName) :
 
 	// Mirror image
 	DWORD dwMirror = 0;
-	ReadDwordFromRegistry(HKEY_CURRENT_USER, "Software\\Leading Edge\\SpoutCam", "mirror", &dwMirror);
+	ReadDwordFromRegistry(HKEY_CURRENT_USER, SPOUTCAM_REGISTRY_PATH, "mirror", &dwMirror);
 
 	// RGB <> BGR
 	DWORD dwSwap = 0;
-	ReadDwordFromRegistry(HKEY_CURRENT_USER, "Software\\Leading Edge\\SpoutCam", "swap", &dwSwap);
+	ReadDwordFromRegistry(HKEY_CURRENT_USER, SPOUTCAM_REGISTRY_PATH, "swap", &dwSwap);
 
 	// Flip image
 	// Default is flipped due to upside down Windows bitmap
 	// If set false, the result comes out inverted
 	// bInvert = false; 
 	DWORD dwFlip = 0;
-	ReadDwordFromRegistry(HKEY_CURRENT_USER, "Software\\Leading Edge\\SpoutCam", "flip", &dwFlip);
+	ReadDwordFromRegistry(HKEY_CURRENT_USER, SPOUTCAM_REGISTRY_PATH, "flip", &dwFlip);
 
 	//
 	// Lock to a specific sender
@@ -683,7 +683,7 @@ CVCamStream::CVCamStream(HRESULT *phr, CVCam *pParent, LPCWSTR pPinName) :
 	// A starting name flags waiting for the nominated sender.
 	//
 	g_SenderStart[0] = 0;
-	ReadPathFromRegistry(HKEY_CURRENT_USER, "Software\\Leading Edge\\SpoutCam", "senderstart", g_SenderStart);
+	ReadPathFromRegistry(HKEY_CURRENT_USER, SPOUTCAM_REGISTRY_PATH, "senderstart", g_SenderStart);
 
 	/*
 	printf("dwFps        = %d\n", dwFps);
@@ -1001,7 +1001,7 @@ HRESULT CVCamStream::FillBuffer(IMediaSample *pms)
 				// ReceiveImage uses resampling for a different texture size
 				strcpy_s(g_SenderName, 256, receiver.GetSenderName());
 				// Set the sender name to the registry for SpoutCamSettings
-				WritePathToRegistry(HKEY_CURRENT_USER, "Software\\Leading Edge\\SpoutCam", "sendername", g_SenderName);
+				WritePathToRegistry(HKEY_CURRENT_USER, SPOUTCAM_REGISTRY_PATH, "sendername", g_SenderName);
 			}
 		}
 		bInitialized = true;

@@ -38,6 +38,14 @@
 // we need a LPCTSTR for the NAME() makros in debug mode
 #define SPOUTCAMNAME "SpoutCam"
 
+// Per-instance registry path. The build script varies SPOUTCAMNAME per build
+// (SpoutCam1..SpoutCam16), so each compiled .ax reads/writes its own subkey
+// (e.g. HKCU\Software\Leading Edge\SpoutCam5). This is what makes per-camera
+// sender mapping, fps, resolution, mirror/swap/flip etc. independently
+// configurable. The default (single-cam) build keeps the legacy path
+// HKCU\Software\Leading Edge\SpoutCam, so existing installs are unchanged.
+#define SPOUTCAM_REGISTRY_PATH "Software\\Leading Edge\\" SPOUTCAMNAME
+
 extern "C" {
 	DECLARE_INTERFACE_(ICamSettings, IUnknown)
 	{

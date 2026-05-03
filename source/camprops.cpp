@@ -180,7 +180,7 @@ HRESULT CSpoutCamProperties::OnActivate()
 	////////////////////////////////////////
 
 	// Retrieve fps from registry
-	if (!ReadDwordFromRegistry(HKEY_CURRENT_USER, "Software\\Leading Edge\\SpoutCam", "fps", &dwValue) || dwValue > 5)
+	if (!ReadDwordFromRegistry(HKEY_CURRENT_USER, SPOUTCAM_REGISTRY_PATH, "fps", &dwValue) || dwValue > 5)
 	{
 		dwValue = 3; // default 3 = 30 fps
 	}
@@ -215,7 +215,7 @@ HRESULT CSpoutCamProperties::OnActivate()
 	////////////////////////////////////////
 
 	// Retrieve resolution from registry "SpoutCamConfig"
-	if (!ReadDwordFromRegistry(HKEY_CURRENT_USER, "Software\\Leading Edge\\SpoutCam", "resolution", &dwValue) || dwValue > 10)
+	if (!ReadDwordFromRegistry(HKEY_CURRENT_USER, SPOUTCAM_REGISTRY_PATH, "resolution", &dwValue) || dwValue > 10)
 	{
 		dwValue = 0; // default 0 = active sender
 	}
@@ -253,7 +253,7 @@ HRESULT CSpoutCamProperties::OnActivate()
 	////////////////////////////////////////
 
 	// Note - registry read is not wide chars
-	if (!ReadPathFromRegistry(HKEY_CURRENT_USER, "Software\\Leading Edge\\SpoutCam", "senderstart", name))
+	if (!ReadPathFromRegistry(HKEY_CURRENT_USER, SPOUTCAM_REGISTRY_PATH, "senderstart", name))
 	{
 		wname[0] = 0;
 	}
@@ -269,7 +269,7 @@ HRESULT CSpoutCamProperties::OnActivate()
 	////////////////////////////////////////
 	// Mirror image
 	////////////////////////////////////////
-	if (!ReadDwordFromRegistry(HKEY_CURRENT_USER, "Software\\Leading Edge\\SpoutCam", "mirror", &dwValue))
+	if (!ReadDwordFromRegistry(HKEY_CURRENT_USER, SPOUTCAM_REGISTRY_PATH, "mirror", &dwValue))
 	{
 		dwValue = 0;
 	}
@@ -279,7 +279,7 @@ HRESULT CSpoutCamProperties::OnActivate()
 	////////////////////////////////////////
 	// Swap RGB <> BGR
 	////////////////////////////////////////
-	if (!ReadDwordFromRegistry(HKEY_CURRENT_USER, "Software\\Leading Edge\\SpoutCam", "swap", &dwValue))
+	if (!ReadDwordFromRegistry(HKEY_CURRENT_USER, SPOUTCAM_REGISTRY_PATH, "swap", &dwValue))
 	{
 		dwValue = 0;
 	}
@@ -292,7 +292,7 @@ HRESULT CSpoutCamProperties::OnActivate()
 	// If set false, the result comes out inverted
 	// bInvert = false;
 	////////////////////////////////////////
-	if (!ReadDwordFromRegistry(HKEY_CURRENT_USER, "Software\\Leading Edge\\SpoutCam", "flip", &dwValue))
+	if (!ReadDwordFromRegistry(HKEY_CURRENT_USER, SPOUTCAM_REGISTRY_PATH, "flip", &dwValue))
 	{
 		dwValue = 0;
 	}
@@ -300,7 +300,7 @@ HRESULT CSpoutCamProperties::OnActivate()
 	Button_SetCheck(hwndCtl, dwValue);
 
 	// Warning disable mode
-	if (!ReadDwordFromRegistry(HKEY_CURRENT_USER, "Software\\Leading Edge\\SpoutCam", "silent", &dwValue))
+	if (!ReadDwordFromRegistry(HKEY_CURRENT_USER, SPOUTCAM_REGISTRY_PATH, "silent", &dwValue))
 	{
 		dwValue = 0; // Disable warnings off by default
 	}
@@ -342,8 +342,8 @@ HRESULT CSpoutCamProperties::OnApplyChanges()
 	// =================================
 	// Get old fps and resolution for user warning
 	DWORD dwOldFps, dwOldResolution;
-	ReadDwordFromRegistry(HKEY_CURRENT_USER, "Software\\Leading Edge\\SpoutCam", "fps", &dwOldFps);
-	ReadDwordFromRegistry(HKEY_CURRENT_USER, "Software\\Leading Edge\\SpoutCam", "resolution", &dwOldResolution);
+	ReadDwordFromRegistry(HKEY_CURRENT_USER, SPOUTCAM_REGISTRY_PATH, "fps", &dwOldFps);
+	ReadDwordFromRegistry(HKEY_CURRENT_USER, SPOUTCAM_REGISTRY_PATH, "resolution", &dwOldResolution);
 	dwFps = ComboBox_GetCurSel(GetDlgItem(this->m_Dlg, IDC_FPS));
 	dwResolution = ComboBox_GetCurSel(GetDlgItem(this->m_Dlg, IDC_RESOLUTION));
 	// Warn unless disabled
@@ -358,8 +358,8 @@ HRESULT CSpoutCamProperties::OnApplyChanges()
 			}
 		}
 	}
-	WriteDwordToRegistry(HKEY_CURRENT_USER, "Software\\Leading Edge\\SpoutCam", "fps", dwFps);
-	WriteDwordToRegistry(HKEY_CURRENT_USER, "Software\\Leading Edge\\SpoutCam", "resolution", dwResolution);
+	WriteDwordToRegistry(HKEY_CURRENT_USER, SPOUTCAM_REGISTRY_PATH, "fps", dwFps);
+	WriteDwordToRegistry(HKEY_CURRENT_USER, SPOUTCAM_REGISTRY_PATH, "resolution", dwResolution);
 	// =================================
 
 	// If properties is implemented, the dialog may need to be updated 
@@ -369,23 +369,23 @@ HRESULT CSpoutCamProperties::OnApplyChanges()
 	Edit_GetText(hwndCtl, wname, 256);
 	size_t convertedChars = 0;
 	wcstombs_s(&convertedChars, name, 256, wname, _TRUNCATE);
-	WritePathToRegistry(HKEY_CURRENT_USER, "Software\\Leading Edge\\SpoutCam", "senderstart", name);
+	WritePathToRegistry(HKEY_CURRENT_USER, SPOUTCAM_REGISTRY_PATH, "senderstart", name);
 
 	hwndCtl = GetDlgItem(this->m_Dlg, IDC_MIRROR);
 	dwMirror = Button_GetCheck(hwndCtl);
-	WriteDwordToRegistry(HKEY_CURRENT_USER, "Software\\Leading Edge\\SpoutCam", "mirror", dwMirror);
+	WriteDwordToRegistry(HKEY_CURRENT_USER, SPOUTCAM_REGISTRY_PATH, "mirror", dwMirror);
 
 	hwndCtl = GetDlgItem(this->m_Dlg, IDC_SWAP);
 	dwSwap = Button_GetCheck(hwndCtl);
-	WriteDwordToRegistry(HKEY_CURRENT_USER, "Software\\Leading Edge\\SpoutCam", "swap", dwSwap);
+	WriteDwordToRegistry(HKEY_CURRENT_USER, SPOUTCAM_REGISTRY_PATH, "swap", dwSwap);
 
 	hwndCtl = GetDlgItem(this->m_Dlg, IDC_FLIP);
 	dwFlip = Button_GetCheck(hwndCtl);
-	WriteDwordToRegistry(HKEY_CURRENT_USER, "Software\\Leading Edge\\SpoutCam", "flip", dwFlip);
+	WriteDwordToRegistry(HKEY_CURRENT_USER, SPOUTCAM_REGISTRY_PATH, "flip", dwFlip);
 
 	// Silent mode is set only by the properties dialog
 	dwSilent = Button_GetCheck(GetDlgItem(this->m_Dlg, IDC_SILENT));
-	WriteDwordToRegistry(HKEY_CURRENT_USER, "Software\\Leading Edge\\SpoutCam", "silent", dwSilent);
+	WriteDwordToRegistry(HKEY_CURRENT_USER, SPOUTCAM_REGISTRY_PATH, "silent", dwSilent);
 	
 	if (m_pCamSettings)
 		m_pCamSettings->put_Settings(dwFps, dwResolution, dwMirror, dwSwap, dwFlip, name);
